@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawyer Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+        }
+        .info {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .info p {
+            margin: 5px 0;
+        }
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .buttons a {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .buttons a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Lawyer Details</h2>
+
+        <!-- <div class="info">
+            <p><strong>Lawyer ID:</strong> {{ lawyer.lawyer_id }}</p>
+            <p><strong>Rating:</strong> {{ lawyer.rating }}</p>
+            <p><strong>Total Experience (Years):</strong> {{ lawyer.total_experience_years }}</p>
+            <p><strong>Bio:</strong> {{ lawyer.bio }}</p>
+            <p><strong>Latitude:</strong> {{ lawyer.latitude }}</p>
+            <p><strong>Longitude:</strong> {{ lawyer.longitude }}</p>
+        </div> -->
+        <p style = "color: green; text-align: center; background-color: lightgreen;"> Your form has been submitted! </p>
+
+        <div class="buttons">
+            <a href="{{ url_for('logout_lawyer') }}">Logout</a>
+            <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

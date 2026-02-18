@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9; /* Light background */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Heading Styles */
+        h1 {
+            color: #604B42; /* Dark brown color */
+            margin-bottom: 20px;
+            font-size: 2.5em; /* Bigger font for the title */
+        }
+
+        /* Form Container Styles */
+        form {
+            background-color: white; /* White background for the form */
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            padding: 20px; /* Padding inside the form */
+            max-width: 400px; /* Max width for the form */
+            width: 100%; /* Full width within the max limit */
+            display: flex;
+            flex-direction: column; /* Stack elements vertically */
+            gap: 15px; /* Space between form elements */
+        }
+
+        /* Input File Styles */
+        input[type="file"] {
+            border: 1px solid #ccc; /* Light gray border */
+            border-radius: 4px; /* Rounded corners */
+            padding: 10px; /* Padding inside the file input */
+            font-size: 16px; /* Font size for readability */
+        }
+
+        /* Button Styles */
+        button {
+            background-color: #8A7C75; /* Medium brown color */
+            color: white; /* White text */
+            border: none; /* Remove default button border */
+            border-radius: 25px; /* Rounded corners */
+            padding: 10px 20px; /* Padding for buttons */
+            font-size: 1em; /* Font size for buttons */
+            cursor: pointer; /* Pointer cursor on hover */
+            transition: background-color 0.3s; /* Smooth transition on hover */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow effect */
+        }
+
+        /* Button Hover Effect */
+        button:hover {
+            background-color: #604B42; /* Darker brown on hover */
+            transform: translateY(-2px); /* Small lift effect on hover */
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Resume</h1>
+    <form id="upload-form" action="/upload-resume" method="post" enctype="multipart/form-data">
+        <input type="file" id="resume" name="resume" accept=".pdf" required>
+        <button type="submit">Upload</button>
+    </form>
+</body>
+</html>

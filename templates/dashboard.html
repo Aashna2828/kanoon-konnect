@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawyer Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #EBE6E3; /* Updated background color */
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #604B42; /* Updated heading color */
+        }
+        
+        .info {
+            border: 1px solid #bbb; /* Softer border color for info */
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            background-color: #f5f5f5; /* Light background for readability */
+            display: flex;
+            flex-direction: column;
+        }
+    
+        .info p {
+            margin: 5px 0;
+            color: #17282E; /* Updated text color for paragraphs */
+        }
+        
+        .logout {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .approve {
+            padding: 10px 15px;
+            background-color: #604B42; /* Updated button color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            margin-top: 10px;
+            align-self: flex-end;
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+    
+        .approve:hover {
+            background-color: #8A7C75; /* Lighter shade on hover */
+        }
+    
+        .approve a {
+            padding: 10px 15px;
+            background-color: #604B42; /* Updated button color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+
+
+        .chatbot-button {
+    position: fixed;
+    bottom: 5px;
+    right: 20px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    padding: 5px 5px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 100px; /* Changed to a circle */
+    width: 100px; /*  Add width for better button look */
+    height: 100px; /* Added height for button to be square-like */
+    /*margin: 4px 2px;*/
+    overflow: hidden; /* Crucial for preventing button from overflown by bubble*/
+    
+}
+
+.chatbot-button:hover {
+    background-color: transparent;
+}
+
+.chatbot-button img {
+    margin-right: 1px;
+    max-width: 100%;
+    max-height: 100%; /*Important*/
+    vertical-align: middle;
+    object-fit: contain; /*Important for scaling images*/
+}
+
+.speech-bubble {
+    position: fixed;
+    /* top: 10px;  <- Changed*/
+    bottom: 80px; /* Position below button, offset */
+    right: 80px;
+    font-size: 16px;
+    color: #000000;
+    background-color: #ffef3f;
+    border-radius: 8px;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    z-index: 1;
+    white-space: nowrap;
+    /* overflow: hidden; */
+    /* max-width: 150px; */
+    /* Added more CSS, very important to prevent text overflow*/
+    /* display: inline-block; Crucial to prevent text from going out of boundaries */
+    margin-bottom: 10px; /*added margin to separate the bubble from the button*/
+}
+
+
+
+.speech-bubble span {
+    display: inline-block;
+    overflow: hidden; /*Added for the case where text could overflow the bubble*/
+    white-space: nowrap;
+}
+
+.chatbot-image {
+    width: 100px; /* Modify as needed */
+    height: 100px; /* Modify as needed */
+    object-fit: contain; /* Ensures the GIF maintains its aspect ratio */
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Your Dashboard</h2>
+        <div class="logout">
+            <a href="{{ url_for('logout_lawyer') }}">Logout</a>
+        </div>
+        {% if lawyer %}
+            <div class="info">
+                <p><strong>Full Name:</strong> {{ lawyer.name }}</p>
+                <p><strong>Email:</strong> {{ lawyer.email }}</p>
+                <p><strong>Phone Number:</strong> {{ lawyer.phone_number }}</p>
+                <p><strong>Location:</strong> {{ lawyer.location }}</p>
+                <p><strong>Experience Years:</strong> {{ lawyer.experience_years }}</p>
+                <p><strong>Specialization:</strong> {{ lawyer.specialization }}</p>
+                <p><strong>Bio:</strong> {{ lawyer.bio }}</p>
+                <p><strong>Education History:</strong> {{ lawyer.education_history }}</p>
+                <p><strong>Consultation Fee:</strong> {{ lawyer.consultation_fee }}</p>
+                <p><strong>Bar Association:</strong> {{ lawyer.associations }}</p>
+                <p><strong>Languages:</strong> {{ lawyer.languages }}</p>
+                <p><strong>Rating:</strong> {{ lawyer.ratings }}</p>
+            </div>
+        {% else %}
+            <p>No lawyer details found.</p>
+        {% endif %}
+
+
+        {% if appointments %}
+            {% for appointment in appointments %}
+                <div class="info">
+                    <p><strong>Appointment Id:</strong> {{ appointment.id }}</p>
+                    <p><strong>Lawyer Id:</strong> {{ appointment.lawyer_id }}</p>
+                    <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
+                    <p><strong>User id:</strong> {{ appointment.user_id }}</p>
+                    <p><strong>Time:</strong> {{ appointment.appointment_time }}</p>
+                    <p><strong>Name of user:</strong> {{ appointment.name }}</p>
+                    <p><strong>Contact:</strong> {{ appointment.contact }}</p>
+                    <p><strong>Description:</strong> {{ appointment.description }}</p>
+                    {% if appointment.approved == 0 and appointment.rejected == 0 and appointment.cancelled == 0 %}
+                <div class="approve">
+                    <a href="{{ url_for('accept_appointment', id = appointment.id) }}">Accept Request</a>
+                </div>
+                <div class="approve">
+                    <a href="{{ url_for('reject_appointment', id = appointment.id) }}">Reject Request</a>
+                </div>
+            {% elif appointment.approved == 1 and appointment.rejected == 0 %}
+                <div class="approve" style="padding: 10px 15px; background-color: rgb(4, 164, 7); color: rgb(0, 0, 0); border: none; border-radius: 5px; cursor: not-allowed; text-decoration: none; text-align: center; margin-top: auto; align-self: flex-end;">
+                    Approved
+                </div>
+                {% elif appointment.approved == 0 and appointment.rejected == 1 %}
+                <div class="approve" style="padding: 10px 15px; background-color: rgb(198, 0, 0);; color: rgb(0, 0, 0); border: none; border-radius: 5px; cursor: not-allowed; text-decoration: none; text-align: center; margin-top: auto; align-self: flex-end;">
+                    Rejected
+                </div> 
+                {% elif appointment.approved == 0 and appointment.rejected == 0 and appointment.cancelled == 1 %}
+                <div class="approve" style="padding: 10px 15px; background-color: rgb(133, 131, 131);; color: rgb(0, 0, 0); border: none; border-radius: 5px; cursor: not-allowed; text-decoration: none; text-align: center; margin-top: auto; align-self: flex-end;">
+                    Cancelled by user
+                </div>   
+            {% endif %}
+        </div>
+                {% endfor %}
+        {% else %}
+            <p>No appointments details found.</p>
+        {% endif %}
+
+        
+    </div>
+    
+    <!--CHATBOT HERE-->
+    <div id="chatbot-button-container">
+        <button onclick="openChatbot()" class="chatbot-button">
+            <img src="{{ url_for('static', filename='chatbot-ezgif.com-gif-maker.gif') }}" alt="Chatbot" class="chatbot-image">
+        </button>
+        <span class="speech-bubble">
+            <span id="speech-text">Need Help?</span>
+        </span>
+    </div>
+
+    <script>
+        function openChatbot() {
+    window.open("{{ url_for('chatbot_index') }}", "Chatbot", "width=400,height=600,location=no,menubar=no,status=no,toolbar=no,resizable=yes");
+}
+    </script>
+</body>
+</html>

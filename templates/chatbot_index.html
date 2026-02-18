@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Legal Assistant Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #EBE6E3;
+      color: #17282E;
+      margin: 0;
+      padding: 0; /* Remove padding from body */
+      height: 100vh; /* Set body height to full viewport height */
+      position: relative; /* Enable positioning of close button */
+    }
+
+    .chat-container {
+      height: 100vh; /* Make container full height */
+      padding: 20px;
+      box-sizing: border-box; /* Include padding in the height */
+      display: flex;
+      flex-direction: column; /* Stack children vertically */
+    }
+
+    h1 {
+      text-align: center;
+      color: #604B42;
+      margin-bottom: 20px;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      background: none;
+      color: #604B42;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .chat-box {
+    border: 1px solid #ccc;
+    overflow-y: auto;
+    background: #FAFAFA;
+    border-radius: 10px;
+    flex: 1; 
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%; /* Set to 100% */
+    max-width: 1200px; /* Max width for larger screens */
+    margin: 0 auto; /* Center the box */
+    padding: 20px; /* Maintain internal padding */
+}
+
+    .message-wrapper {
+      display: flex;
+    }
+
+    .user-message {
+      justify-content: flex-end;
+      margin: 20px;
+    }
+
+    .assistant-message {
+      justify-content: flex-start;
+      margin: 20px;
+    }
+
+    .message-bubble {
+      max-width: 70%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      word-wrap: break-word;
+    }
+
+    .user-message .message-bubble {
+      background-color: #EBE6E3;
+      color: #17282E;
+      border-bottom-right-radius: 0;
+    }
+
+    .assistant-message .message-bubble {
+      background-color: #F4F1EF;
+      color: #604B42;
+      border-bottom-left-radius: 0;
+    }
+
+    .loading {
+      color: #604B42;
+      font-style: italic;
+    }
+
+    .input-area {
+      display: flex;
+      
+      gap: 10px;
+      /* width: 100%; */
+    }
+   
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      flex-direction: column;
+      display: flex;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      background: #604B42;
+      color: white;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4d3c33;
+    }
+
+    @media (max-width: 600px) {
+      .input-area {
+        flex-direction: column;
+      }
+
+      input[type="text"], button {
+        width: 100%;
+      }
+
+      .message-bubble {
+        max-width: 90%;
+      }
+    }
+
+
+
+
+
+
+
+    .chat-box {
+    background-image: url('https://media-hosting.imagekit.io/f58af91176314522/luxa.org-opacity-changed-._logo_main-removebg-preview.png?Expires=1840193608&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=Ii0pCTAbWsdeJD8lxxCTzFJQxJ7zc3tc3NlPtBfpN8rgCoSXLQpb7q7Les7ylskuzCTXjZA8s7yqUV-R-7aK13sW09iB~9ZVOK40tnF8m20~tCcObtoOxgRDpSZpGhgEC08SdcyDo2N3119x5I004xu54xbfiUCOWIGnsOiOkbOfoipE9wh1fIH5TgFZLhSZ4-D9MI2oDPOq~NxAEKZpkpF8kQZzc1~AadIpxggdAAWBjtcnZHJTHhnv55K4na129vQTsmx-UgvqT9DkNbFKLs-sjYV-ux27kYtLW9bKOm8KkwWObsF5RYNBMMqnhQScHkfefxiZHZL9gCfsq5vY9g__');
+    background-size: contain; 
+    background-position: center; 
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 1200px; 
+    margin: auto;
+    position: relative; 
+   
+    background-repeat: no-repeat;
+    margin-bottom: 20px;
+
+
+}
+
+
+.message-wrapper {
+    position: relative; /* Position relative to layer over background */
+    z-index: 2; /* Place message content above the background overlay */
+    margin-bottom: 10px; /* Margin between messages */
+}
+
+.message-bubble {
+    border-radius: 10px; /* Rounded corners for message bubbles */
+    padding: 10px; /* Padding for message bubbles */
+    background-color: rgba(255, 255, 255, 0.8); /* Message bubble background with slight transparency */
+    max-width: 80%; /* Limit message bubble width */
+}
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+
+    <h1>Legal Assistant</h1>
+    <div class="chat-box" id="chat-box">
+      {% for msg in messages %}
+      <div class="message-wrapper {{ msg['role'] }}-message">
+          <div class="message-bubble">
+              <strong>{{ msg['role']|capitalize }}:</strong> <span class="message-content">{{ msg['content']|safe }}</span>
+          </div>
+      </div>
+      {% endfor %}
+  </div>
+    <div class="input-area">
+      <input type="text" id="user-input" placeholder="Ask your legal query..." />
+      <button id="send-button">Send</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('send-button').onclick = async function () {
+      const inputField = document.getElementById('user-input');
+      const message = inputField.value.trim();
+
+      if (!message) return;
+
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML += `
+        <div class="message-wrapper user-message">
+          <div class="message-bubble">
+            <strong>User:</strong> ${message}
+          </div>
+        </div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const loadingMessage = document.createElement('div');
+      loadingMessage.className = 'loading';
+      loadingMessage.innerHTML = `<strong>Assistant:</strong> ...Loading`;
+      chatBox.appendChild(loadingMessage);
+
+      const response = await fetch('/ask', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ message: message }),
+      });
+
+      chatBox.removeChild(loadingMessage);
+
+      const assistantResponse = await response.json();
+      chatBox.innerHTML += `
+        <div class="message-wrapper assistant-message">
+          <div class="message-bubble">
+            <strong>Assistant:</strong> ${assistantResponse.response}
+          </div>
+        </div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      inputField.value = '';
+    };
+
+    document.getElementById('user-input').addEventListener('keypress', function (event) {
+      if (event.key === 'Enter') {
+        document.getElementById('send-button').click();
+      }
+    });
+
+  </script>
+</body>
+</html>

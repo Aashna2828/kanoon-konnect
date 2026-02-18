@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='login.css') }}">
+    <title>Register</title>
+</head>
+<body>
+
+    <div class="container">  <!-- Wrapper for form -->
+        <h2 class="word">Register</h2>
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul>
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('register') }}" method="post">
+            <div>{{ msg }}</div>
+
+            <input type="hidden" name="lawyer_id" value="{{ session.get('lawyer_id') }}">
+
+            <input class="textbox" type="email" name="email" placeholder="Enter Email" required>
+            <input class="textbox" type="text" name="username" placeholder="Enter Username" required>
+            <input class="textbox" type="password" name="password" placeholder="Enter Password" required>
+            
+
+            <button class="btn" type="submit">Register</button>
+        </form>
+
+        <p class="bottom">Already have an account? <a href="{{ url_for('login', lawyer_id=session.get('lawyer_id')) }}">Login here</a></p>
+    </div>
+
+</body>
+</html>

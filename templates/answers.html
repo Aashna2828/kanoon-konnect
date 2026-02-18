@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire Results</title>
+</head>
+<body>
+    <h1>Your Questionnaire Results</h1>
+    <ul>
+        {% for question, answer in responses.items() %}
+            <li>{{ question }}: {{ answer }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('questionnaire_view') }}">Take the Questionnaire Again</a>
+</body>
+</html>

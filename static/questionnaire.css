@@ -1,0 +1,52 @@
+/* Basic Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0; /* Light gray background */
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    height: 100vh; /* Full viewport height */
+}
+
+.form-container {
+    background-color: #ffffff; /* White background for the form */
+    border-radius: 5px; /* Slightly rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 40px; /* Padding around the form */
+    width: 90%; /* Responsive width */
+    max-width: 1000px; /* Maximum width for larger screens */
+    text-align: left; /* Center text */
+}
+
+h2 {
+    margin-bottom: 20px; /* Space below the question */
+    color: #333; /* Dark text color */
+}
+
+.option-container {
+    margin: 15px 0; /* Space between options */
+}
+
+input[type="radio"] {
+    margin-right: 10px; /* Space between radio and label */
+}
+
+.next-button {
+    margin-top: 20px; /* Space above the button */
+    padding: 10px 20px; /* Padding for button */
+    background-color: #004494; /* Button color */
+    color: white; /* White text color */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners for the button */
+    cursor: pointer; /* Pointer cursor for button */
+}
+
+.next-button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}

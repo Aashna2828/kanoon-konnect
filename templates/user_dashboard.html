@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawyer Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #EBE6E3; /* Updated background color */
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #17282E; /* Updated heading color */
+        }
+        
+        .info {
+            border: 1px solid #311a1a;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info p {
+            margin: 5px 0;
+            color: #17282E; /* Updated paragraph color */
+        }
+    
+        .button {
+            display: flex; /* Use Flexbox for layout */
+            justify-content: space-between; /* Space between items */
+            align-items: center; /* Center items vertically */
+            width: 100%; /* Set width to 100% of the container */
+            padding: 10px; /* Add some padding */
+        }
+        
+        a {
+            text-decoration: none; /* Remove underline from links */
+            color: #17282E; /* Set text color to updated color */
+            padding: 10px; /* Add padding to buttons */
+            border: 1px solid #17282E; /* Border color updated */
+            border-radius: 4px; /* Add some rounded corners */
+            background-color: #f0f0f0; /* Background color for buttons */
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+    
+        a:hover {
+            background-color: #e0e0e0; /* Change background on hover */
+        }
+        
+        .approve {
+            padding: 10px 15px;
+            background-color: #604B42; /* Updated button color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            margin-top: auto;
+            align-self: flex-end;
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+    
+        .approve:hover {
+            background-color: #8A7C75; /* Lighter shade on hover */
+        }
+    
+        .approve a {
+            padding: 10px 15px;
+            background-color: #604B42; /* Updated button color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to User Dashboard</h2>
+        <div class="button">
+            <div class ='logout'>
+            <a href="{{ url_for('logout') }}" style="text-align: left;" >Logout</a>
+            </div> 
+            <div class ='results'>
+            <a href="{{ url_for('results') }}" style="text-align: right;">Back to Results</a>
+            </div>
+        </div>
+
+        {% if user_data %}
+            <div class="info">
+                <p><strong>User Name:</strong> {{ user_data.username }}</p>
+                <p><strong>Email:</strong> {{ user_data.email }}</p>
+                <p><strong>User Id:</strong> {{ user_data.id }}</p>
+            </div>
+        {% else %}
+            <p>No user details found.</p>
+        {% endif %}
+
+
+        {% if appointments %}
+            {% for appointment in appointments %}
+                <div class="info">
+                    <p><strong>Appointment Id:</strong> {{ appointment.id }}</p>
+                    <p><strong>Lawyer Id:</strong> {{ appointment.lawyer_id }}</p>
+                    <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
+                    <p><strong>User id:</strong> {{ appointment.user_id }}</p>
+                    <p><strong>Time:</strong> {{ appointment.appointment_time }}</p>
+                    <p><strong>Name of user:</strong> {{ appointment.name }}</p>
+                    <p><strong>Contact:</strong> {{ appointment.contact }}</p>
+                    <p><strong>Description:</strong> {{ appointment.description }}</p>
+                    {% if appointment.approved == 0 and appointment.rejected == 0 and appointment.cancelled == 0 %}
+                    <div class="approve">
+                        <a href="{{ url_for('cancel_appointment', id = appointment.id) }}">Cancel Appointment</a>
+                    </div>
+                    <div class="approve" style="padding: 10px 15px; background-color: #ccc; color: white; border: none; border-radius: 5px; cursor: not-allowed; text-decoration: none; text-align: center; margin-top: auto; align-self: flex-end;">
+                        Not Approved Yet
+                    </div>
+                    {% elif appointment.approved == 1 and appointment.rejected == 0 %}
+                <div class="approve" style="padding: 10px 15px; background-color: #08ba11; color: rgb(0, 0, 0); border: none; border-radius: 5px; cursor: not-allowed; text-decoration: none; text-align: center; margin-top: auto; align-self: flex-end;">
+                    Approved
+                </div>
+                {% elif appointment.approved == 0 and appointment.rejected == 1 %}
+                <div class="approve" style="padding: 10px 15px; background-color: rgb(198, 0, 0);; color: rgb(0, 0, 0); border: none; border-radius: 5px; cursor: not-allowed; text-decoration: none; text-align: center; margin-top: auto; align-self: flex-end;">
+                    Rejected
+                </div> 
+                {% elif appointment.approved == 0 and appointment.rejected == 0 and appointment.cancelled == 1 %}
+                <div class="approve" style="padding: 10px 15px; background-color: rgb(133, 131, 131);; color: rgb(0, 0, 0); border: none; border-radius: 5px; cursor: not-allowed; text-decoration: none; text-align: center; margin-top: auto; align-self: flex-end;">
+                    Cancelled
+                </div> 
+            {% endif %}
+        </div>
+                {% endfor %}
+        {% else %}
+            <p>No appointments details found.</p>
+        {% endif %}
+
+        
+    </div>
+</body>
+</html>

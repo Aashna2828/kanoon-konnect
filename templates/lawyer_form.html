@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='lawyer_form.css') }}">
+    <title>Lawyer Profile Details</title>
+  </head>
+  <body>
+    <h1>Lawyer Profile Details</h1>
+    <form action="/submit_lawyer" method="post">
+      <label for="full-name">1. Full Name:</label>
+      <input type="text" id="full-name" name="full_name" value="{{ data.full_name or '' }}" required>
+
+      <label for="email-id">2. Email ID:</label>
+      <input type="email" id="email-id" name="email_id" value="{{ data.email_id or '' }}" required>
+
+      <label for="linkedin-id">3. LinkedIn ID:</label>
+      <input type="text" id="linkedin-id" name="linkedin_id" value="{{ data.linkedin_id or '' }}" required>
+
+      <label for="phone-number">4. Phone Number:</label>
+      <input type="tel" id="phone-number" name="phone_number" value="{{ data.phone_number or '' }}" required>
+
+      <label for="specialization-category">5. Specialization Category:</label>
+      <input type="text" id="specialization-category" name="specialization_category" value="{{ data.specialization_category or '' }}" required>
+
+      <label for="education-history">7. Education History:</label>
+<textarea id="education-history" name="education_history" rows="5" cols="50" required>
+  {% for item in (data.education_history or []) %}
+    - {{ item }}
+  {% endfor %}
+</textarea>
+  
+
+
+      <label for="bar-association">8. Bar Association:</label>
+      <input type="text" id="bar-association" name="bar_association" value="{{ data.bar_association or '' }}" required>
+
+      <label for="languages">9. Languages:</label>
+      <input type="text" id="languages" name="languages" value="{{ data.languages or '' }}" required>
+
+      <label for="consultation-fees">10. Consultation Fees:</label>
+      <input type="text" id="consultation-fees" name="consultation_fees" value="{{ data.consultation_fees or '' }}" required>
+
+      <label for="gender">11. Gender:</label>
+      <input type="text" id="gender" name="gender" value="{{ data.gender or '' }}" required>
+
+      <label for="pincode">12. Pincode:</label>
+      <input type="text" id="pincode" name="pincode" value="{{ data.pincode or '' }}" required>
+
+      <label for="location">13. Location:</label>
+      <input type="text" id="location" name="location" value="{{ data.location or '' }}" required>
+
+      <label for="bio">14. Bio:</label>
+      <input type="text" id="bio" name="bio" value="{{ data.bio or '' }}" required>
+
+      <label for="total_experience_years">15. Years of Experince:</label>
+      <input type="text" id="total_experience_years" name="total_experience_years" value="{{ data.total_experience_years or '' }}" required>
+
+      <label for="bar-council">16. Bar Council ID:</label>
+      <input type="text" id="bar-council" name="bar-council" value="{{ data.bar_council or '' }}" required>
+
+      <input type="submit">
+    </form>
+  </body>
+</html>

@@ -1,0 +1,234 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #EBE6E3; /* Updated background color */
+    color: #17282E; /* Updated text color */
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    color: #17282E; /* Updated heading color */
+}
+
+h2 {
+    margin-top: 20px;
+    color: #17282E; /* Ensure h2 also uses the updated text color */
+}
+
+p {
+    text-align: center;
+    font-size: 1.2em;
+    color: #17282E; /* Ensure paragraph text color is updated */
+}
+
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    border-radius: 8px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #604B42; /* Updated header color for tables */
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2; /* Keeping existing styles */
+}
+
+tr:hover {
+    background-color: #e0e0e0; /* Keeping existing styles */
+}
+
+.back-to-form a {
+    align-items: right;
+    text-align: center;
+    /* margin-top: 50px ; */
+    font-size: 14px;
+    padding: 10px 10px;
+    text-decoration: none;
+    background-color: #604B42; /* Updated link button color */
+    color: white;
+    border-radius: 5px;
+    /* width: 150px; */
+    transition: background-color 0.3s;
+}
+
+.back-to-form a:hover {
+    background-color: #8A7C75; /* Updated hover effect for link button */
+    
+}
+
+#lawyers_container {
+    display: flex;
+    flex-direction: column; /* Stack cards vertically */
+    margin-top: 20px;
+}
+
+.lawyer-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 10px 0; /* Add vertical margin between cards */
+    padding: 25px;
+    width: 1175px; /* Make cards take full width of the container */
+    max-width: 100%; /* Ensure they do not exceed the width */
+    text-align: left; /* Align text to the left */
+}
+
+.lawyer-card h2 {
+    color: #604B42; /* Updated lawyer name color */
+    margin: 0 0 5px;
+}
+
+.lawyer-card h4 {
+    color: #17282E; /* Updated lawyer secondary color */
+    margin: 10px 0;
+}
+
+.lawyer-card p {
+    margin: 5px 0;
+    line-height: 1.2;
+    text-align: left;
+    font-size: medium;
+}
+
+.lawyer-card {
+    display: flex; /* Makes the card contents align next to each other */
+    justify-content: space-between; /* Space out lawyer info and contact area */
+    align-items: flex-end; /* Align items at the top */
+}
+
+.lawyer-info {
+    flex: 1; /* Allow this section to take available width */
+}
+
+.lawyer-contact{
+    margin-left: 20px; /* Space between info and contact */
+    text-align: right; /* Align text to right */
+}
+
+.book-consultation {
+    display: inline-block; /* Ensure it behaves like a button */
+    padding: 10px 15px; /* Adjust button padding */
+    background-color: #604B42; /* Updated button color */
+    color: white; /* Button text color */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Change cursor to pointer */
+    margin-bottom: 10px; /* Add space below the button */
+    text-decoration: none; /* Remove underline from link */
+    text-align: center; /* Center text */
+}
+
+.book-consultation:hover {
+    background-color: #8A7C75; /* Lighter shade on hover */
+}
+
+.contact-details p {
+    margin: 5px 0; /* Adjust spacing between contact details */
+}
+
+.contact-details a {
+    color: inherit; /* Use inherited text color */
+    text-decoration: none; /* Remove underline */
+}
+
+.contact-details {
+    display: flex; /* Align icons side by side */
+    align-items: center; /* Center the icons vertically */
+    margin-left: 25px; /* Add some space between the button and icons */
+}
+
+.icon-link {
+    margin-right: 18px; /* Spacing between each icon */
+    font-size: 24px; /* Adjust the size of the icon */
+    color: #604B42; /* Use your preferred color */
+    text-decoration: none; /* Remove underline for links */
+}
+
+.icon-link:hover {
+    color: #8A7C75; /* Lighter shade on hover */
+}
+
+
+
+
+
+.chatbot-button {
+    position: fixed;
+    bottom: 5px;
+    right: 20px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    padding: 5px 5px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 100px; /* Changed to a circle */
+    width: 100px; /*  Add width for better button look */
+    height: 100px; /* Added height for button to be square-like */
+    /*margin: 4px 2px;*/
+    overflow: hidden; /* Crucial for preventing button from overflown by bubble*/
+    
+}
+
+.chatbot-button:hover {
+    background-color: transparent;
+}
+
+.chatbot-button img {
+    margin-right: 1px;
+    max-width: 100%;
+    max-height: 100%; /*Important*/
+    vertical-align: middle;
+    object-fit: contain; /*Important for scaling images*/
+}
+
+.speech-bubble {
+    position: fixed;
+    /* top: 10px;  <- Changed*/
+    bottom: 80px; /* Position below button, offset */
+    right: 80px;
+    font-size: 16px;
+    color: #000000;
+    background-color: #ffef3f;
+    border-radius: 8px;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    z-index: 1;
+    white-space: nowrap;
+    /* overflow: hidden; */
+    /* max-width: 150px; */
+    /* Added more CSS, very important to prevent text overflow*/
+    /* display: inline-block; Crucial to prevent text from going out of boundaries */
+    margin-bottom: 10px; /*added margin to separate the bubble from the button*/
+}
+
+
+
+.speech-bubble span {
+    display: inline-block;
+    overflow: hidden; /*Added for the case where text could overflow the bubble*/
+    white-space: nowrap;
+}
+
+.chatbot-image {
+    width: 100px; /* Modify as needed */
+    height: 100px; /* Modify as needed */
+    object-fit: contain; /* Ensures the GIF maintains its aspect ratio */
+}
+

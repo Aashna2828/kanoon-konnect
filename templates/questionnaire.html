@@ -1,0 +1,48 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='questionnaire.css') }}">
+</head>
+<body>
+    <form method="POST">
+        <input type="hidden" name="responses" value="{{ responses }}">
+        
+        <h2>{{ question.text }}</h2>
+        {% for option in question.options %}
+            <div>
+                <input type="radio" name="option" id="option_{{ loop.index }}" value="{{ option[0] }}" required>
+                <label for="option_{{ loop.index }}">{{ option[0] }}</label>
+            </div>
+        {% endfor %}
+        <button type="submit">Next</button>
+    </form>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='questionnaire.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <form method="POST">
+            <input type="hidden" name="responses" value="{{ responses }}">
+            
+            <h2>{{ question.text }}</h2>
+            {% for option in question.options %}
+                <div class="option-container">
+                    <input type="radio" name="option" id="option_{{ loop.index }}" value="{{ option[0] }}" required>
+                    <label for="option_{{ loop.index }}">{{ option[0] }}</label>
+                </div>
+            {% endfor %}
+            <button type="submit" class="next-button">Next</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='thank_you.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Thank You for Completing the Questionnaire!</h1>
+        <!-- <p>Your responses:</p>
+        <ul>
+            {% for answer in responses %}
+                <li>{{ answer }}</li>
+            {% endfor %}
+        </ul> -->
+ 
+        <h2>You mean:</h2>
+        <p class="joined-answers">{{ joined_answers }}</p>
+ 
+        <form action="{{ url_for('submit') }}" method="POST">
+            <input type="hidden" name="requirement_text" value="{{ joined_answers }}">
+            <!-- <label for="pincode">Enter your Pincode:</label>
+            <input type="text" name="pincode" required> -->
+            <input type="hidden" name="pincode" value="{{ pincode }}">
+            <input type="hidden" name="gender_filter" value="{{ session['gender_filter'] }}">
+            <input type="hidden" name="fee_filter" value="{{ session['fee_filter'] }}">
+            <button type="submit">Find Recommended Lawyers</button>
+        </form>
+ 
+        <a href="{{ url_for('index') }}" class="start-over-button">Start Over</a>
+    </div>
+</body>
+</html>

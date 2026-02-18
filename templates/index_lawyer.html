@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Details</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9; /* Light background */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Heading Styles */
+        h1 {
+            color: #604B42; /* Dark brown color */
+            margin-bottom: 20px;
+            font-size: 2.5em; /* Bigger font for the title */
+        }
+
+        /* Paragraph Styles */
+        p {
+            color: #8A7C75; /* Medium brown color */
+            font-size: 1.2em; /* Slightly larger font for readability */
+            text-align: center;
+            margin: 0 0 30px 0; /* Bottom margin for spacing */
+        }
+
+        /* Button Styles */
+        button {
+            background-color: #8A7C75; /* Medium brown color */
+            color: white; /* White text */
+            border: none; /* Remove default button border */
+            border-radius: 25px; /* Rounded corners */
+            padding: 10px 20px; /* Padding for buttons */
+            font-size: 1em; /* Font size for buttons */
+            margin: 10px; /* Margin between buttons */
+            cursor: pointer; /* Pointer cursor on hover */
+            transition: background-color 0.3s; /* Smooth transition on hover */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow effect */
+        }
+
+        /* Button Hover Effect */
+        button:hover {
+            background-color: #604B42; /* Darker brown on hover */
+            transform: translateY(-2px); /* Small lift effect on hover */
+        }
+    </style>
+</head>
+<body>
+    <h1>Profile Details</h1>
+    <p>Do you want to fill out the profile details form or upload a resume?</p>
+    <button onclick="location.href='/form'">Fill out form</button>
+    <button onclick="location.href='/upload'">Upload resume</button>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar with Month & Year Selection</title>
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='book_apoint.css') }}"> -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #EBE6E3; /* Updated background color */
+        }
+    
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #604B42; /* Updated header background color */
+            color: white;
+            position: relative;
+            top: 0;
+        }
+    
+        .welcome-message {
+            margin-left: 20px;
+            color: #ffffff; /* Updated text color for welcome message */
+        }
+    
+        .logout-button {
+            color: rgb(255, 254, 254);
+            background-color: #604B42; /* Button color updated */
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+    
+        .logout-button:hover {
+            background-color: #8A7C75; /* Lighter shade on hover */
+        }
+    
+        .calendar {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: max-content;
+            margin-top: 20px; /* Give space for the header */
+        }
+    
+        .header-calendar {
+            background-color: #604B42; /* Updated header calendar background */
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+        }
+    
+        .controls {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+    
+        .days, .dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+    
+        .day, .date {
+            padding: 20px;
+            border: 1px solid #ddd;
+            text-align: center;
+            box-sizing: border-box;
+        }
+    
+        .day {
+            background-color: #D0CFCF; /* Updated background for days */
+            font-weight: bold;
+            color: #17282E; /* Updated text color for days */
+        }
+    
+        .date {
+            background-color: #ffffff; /* Keeping date background white */
+            cursor: pointer;
+        }
+    
+        .date.disabled {
+            color: #ccc;
+            cursor: default;
+            background-color: #F9F9F9; /* Light gray for disabled dates */
+        }
+    
+        .date.selected {
+            background-color: #604B42; /* Updated selected date color */
+            color: white;
+        }
+    
+        .time-slots {
+            display: none;
+            margin-top: 20px;
+        }
+    
+        .time-slot {
+            background-color: #604B42; /* Time slot button color */
+            color: white;
+            padding: 10px;
+            margin: 5px 0;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    
+        .time-slot:hover {
+            background-color: #8A7C75; /* Lighter shade on hover */
+        }
+    
+        .back-button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #604B42; /* Back button color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    
+        .back-button:hover {
+            background-color: #8A7C75; /* Lighter shade on hover */
+        }
+
+
+
+
+
+        .chatbot-button {
+    position: fixed;
+    bottom: 5px;
+    right: 20px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    padding: 5px 5px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 100px; /* Changed to a circle */
+    width: 100px; /*  Add width for better button look */
+    height: 100px; /* Added height for button to be square-like */
+    /*margin: 4px 2px;*/
+    overflow: hidden; /* Crucial for preventing button from overflown by bubble*/
+    
+}
+
+.chatbot-button:hover {
+    background-color: transparent;
+}
+
+.chatbot-button img {
+    margin-right: 1px;
+    max-width: 100%;
+    max-height: 100%; /*Important*/
+    vertical-align: middle;
+    object-fit: contain; /*Important for scaling images*/
+}
+
+.speech-bubble {
+    position: fixed;
+    /* top: 10px;  <- Changed*/
+    bottom: 80px; /* Position below button, offset */
+    right: 80px;
+    font-size: 16px;
+    color: #000000;
+    background-color: #ffef3f;
+    border-radius: 8px;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    z-index: 1;
+    white-space: nowrap;
+    /* overflow: hidden; */
+    /* max-width: 150px; */
+    /* Added more CSS, very important to prevent text overflow*/
+    /* display: inline-block; Crucial to prevent text from going out of boundaries */
+    margin-bottom: 10px; /*added margin to separate the bubble from the button*/
+}
+
+
+
+.speech-bubble span {
+    display: inline-block;
+    overflow: hidden; /*Added for the case where text could overflow the bubble*/
+    white-space: nowrap;
+}
+
+.chatbot-image {
+    width: 100px; /* Modify as needed */
+    height: 100px; /* Modify as needed */
+    object-fit: contain; /* Ensures the GIF maintains its aspect ratio */
+}
+
+
+#appointmentForm {
+       
+        padding: 20px; /* Padding inside the form */
+        max-width: 600px; /* Maximum width for the form */
+        margin: auto; /* Center the form */
+    }
+
+    /* Heading styles */
+    #appointmentForm h3 {
+        text-align: center;
+        color: #604B42; /* Dark brown color for heading */
+    }
+
+    /* Label styles */
+    label {
+        display: block; /* Make labels block elements for better spacing */
+        margin: 15px 0 5px; /* Spacing above and below labels */
+        font-weight: bold; 
+        color: #8A7C75; /* Medium brown color for labels */
+    }
+
+    /* Input and textarea styles */
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        width: 100%; /* Make inputs full width for better usability */
+        padding: 10px; /* Padding inside input fields */
+        border: 1px solid #ccc; /* Light gray border */
+        border-radius: 4px; /* Slightly rounded corners */
+        margin-bottom: 15px; /* Margin below each input */
+        font-size: 16px; /* Font size for readability */
+    }
+
+    /* Submit button styles */
+    input[type="submit"] {
+        background-color: #604B42; /* Medium brown background */
+        color: white; /* White text */
+        border: none; /* No border */
+        padding: 10px 15px; /* Padding inside the button */
+        border-radius: 4px; /* Rounded corners for the button */
+        cursor: pointer; /* Pointer cursor on hover */
+        font-size: 16px; /* Font size for readability */
+        transition: background-color 0.3s; /* Smooth transition on hover */
+        flex-direction: column;
+        align-items: center;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #8A7C75; /* Darker brown on hover */
+    }
+
+    </style>
+
+</head>
+<body>
+
+<div class="header">
+    <div class="welcome-message">Welcome, {{ username }}! with user id : {{ id }} Lawyer id: {{ lawyer_id }}</div>
+    <a class="logout-button" href="#" onclick="confirmLogout(event)">Logout</a>
+</div>
+{% if success_message %}
+            <p style="color: rgb(68, 186, 0);">{{ success_message }}</p>
+{% endif %}
+<div class="calendar">
+    <div class="header-calendar" id="header"></div>
+    <div class="controls">
+        <select id="monthSelect"></select>
+        <select id="yearSelect"></select>
+    </div>
+    <div class="days">
+        <div class="day">Sun</div>
+        <div class="day">Mon</div>
+        <div class="day">Tue</div>
+        <div class="day">Wed</div>
+        <div class="day">Thu</div>
+        <div class="day">Fri</div>
+        <div class="day">Sat</div>
+    </div>
+    <div class="dates" id="dates"></div>
+    <div class="time-slots" id="timeSlots"></div>
+
+    <div class="time-slots" id="timeSlots">
+        <!-- Time slots go here -->
+    </div>
+    
+    <!-- Form for appointment submission -->
+    <div id="appointmentForm" style="display: none;">
+        <h3>Appointment Details</h3>
+        <form id="form" method="POST" action="{{ url_for('submit_appointment') }}">
+            <input type="hidden" name="lawyer_id" id="lawyerIdField" value="{{ lawyer_id }}">
+            <input type="hidden" name="user_id" value="{{ session.id }}">
+            <input type="hidden" name="date" id="selectedDateField">
+            <input type="hidden" name="time" id="selectedTimeField">
+    
+            <label for="name">Name:</label>
+            <input type="text" name="name" required>
+    
+            <label for="contact">Contact Number:</label>
+            <input type="number" name="contact" required pattern="\d{10}" maxlength="10" placeholder="Enter 10-digit phone number" /><br>
+            <!-- {% if error_message %}
+            <p style="color: red;">{{ error_message }}</p>
+            {% endif %} -->
+    
+            <label for="description">Description of the issue:</label>
+            <textarea name="description" required></textarea>
+            
+            <input type="submit" value="Submit Appointment">
+        </form>
+    </div>
+</div>
+
+<a class="back-button" href="{{ url_for('submit') }}">Back to Results</a>
+
+
+
+    <!--CHATBOT HERE-->
+    <div id="chatbot-button-container">
+        <button onclick="openChatbot()" class="chatbot-button">
+            <img src="{{ url_for('static', filename='chatbot-ezgif.com-gif-maker.gif') }}" alt="Chatbot" class="chatbot-image">
+        </button>
+        <span class="speech-bubble">
+            <span id="speech-text">Need Help?</span>
+        </span>
+    </div>
+
+
+<script>
+const monthNames = ["January", "February", "March", "April", "May", "June", 
+                    "July", "August", "September", "October", "November", "December"];
+
+function populateYearSelect(startYear, endYear) {
+    const yearSelect = document.getElementById("yearSelect");
+    for (let year = startYear; year <= endYear; year++) {
+        const option = document.createElement("option");
+        option.value = year;
+        option.textContent = year;
+        yearSelect.appendChild(option);
+    }
+}
+
+function populateMonthSelect() {
+    const monthSelect = document.getElementById("monthSelect");
+    monthNames.forEach((month, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = month;
+        monthSelect.appendChild(option);
+    });
+}
+
+function createCalendar(year, month) {
+    const header = document.getElementById("header");
+    const datesContainer = document.getElementById("dates");
+    datesContainer.innerHTML = ''; // Clear previous dates
+    const timeSlots = document.getElementById("timeSlots");
+    timeSlots.innerHTML = ''; // Clear previous time slots
+
+    header.innerText = `${monthNames[month]} ${year}`;
+
+    // Get the first day of the month (0: Sunday, 1: Monday, ..., 6: Saturday)
+    const firstDate = new Date(year, month, 1);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const startDay = firstDate.getDay();
+
+    // Get today's date for disabling past dates
+    const today = new Date();
+    const todayDate = today.getDate();
+    const todayMonth = today.getMonth();
+    const todayYear = today.getFullYear();
+
+    // Create empty cells for the days before the first day of the month
+    for (let i = 0; i < startDay; i++) {
+        const emptyCell = document.createElement("div");
+        datesContainer.appendChild(emptyCell);
+    }
+
+    // Create cells for each date in the month
+    for (let date = 1; date <= daysInMonth; date++) {
+        const dateCell = document.createElement("div");
+        dateCell.className = "date";
+
+        // Disable past dates
+        if (year < todayYear || (year === todayYear && month < todayMonth) || (year === todayYear && month === todayMonth && date < todayDate)) {
+            dateCell.classList.add("disabled"); // Add disabled class if the date is in the past
+        } else {
+            dateCell.addEventListener("click", function() {
+                selectDate(dateCell, year, month, date);
+            });
+        }
+
+        dateCell.innerText = date;
+        datesContainer.appendChild(dateCell);
+    }
+}
+
+function selectDate(dateCell, year, month, date) {
+    const currentSelected = document.querySelector(".date.selected");
+    if (currentSelected) {
+        currentSelected.classList.remove("selected");
+    }
+    dateCell.classList.add("selected");
+
+    // Make an AJAX request to fetch approved time slots for the selected date
+    const url = "{{ url_for('fetch_approved_time_slots') }}";
+    const params = {
+        year: year,
+        month: month + 1, // Convert to 1-based month
+        date: date
+    };
+
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(params)
+    })
+    .then(response => response.json())
+    .then(data => {
+        const approvedTimeSlots = data.approvedTimeSlots;
+
+        const timeSlots = document.getElementById("timeSlots");
+        timeSlots.innerHTML = "";
+        timeSlots.style.display = "block";
+
+        // Define the time slots and their colors
+        const timeSlotData = [
+            { time: "10:00 AM", approved: approvedTimeSlots.includes("10:00") },
+            { time: "2:00 PM", approved: approvedTimeSlots.includes("14:00") },
+            { time: "4:00 PM", approved: approvedTimeSlots.includes("16:00") },
+            // Add more time slots as needed
+        ];
+
+        timeSlotData.forEach(slot => {
+            const timeSlotElement = document.createElement("div");
+            timeSlotElement.classList.add("time-slot");
+            timeSlotElement.setAttribute("data-time", slot.time);
+            timeSlotElement.innerText = slot.time;
+
+            if (slot.approved) {
+                timeSlotElement.style.backgroundColor = "#ccc"; // Grey color
+                timeSlotElement.style.color = "#666"; // Dark grey text color
+                timeSlotElement.style.pointerEvents = "none"; // Non-clickable
+            } else {
+                timeSlotElement.style.backgroundColor = "#c6efce"; // Green color
+                timeSlotElement.style.color = "#3e8e41"; // Dark green text color
+                timeSlotElement.addEventListener("click", function() {
+                    // Get currently selected time slot
+                    const currentSelectedTime = document.querySelector(".time-slot.selected");
+                   
+                    // If there is a currently selected time slot
+                    if (currentSelectedTime) {
+                        // Remove selected class and revert styles
+                        currentSelectedTime.classList.remove("selected");
+                        currentSelectedTime.style.backgroundColor = "#c6efce"; // Green color
+                        currentSelectedTime.style.color = "#3e8e41"; // Dark green text color
+                    }
+ 
+                    // Set the newly selected time slot as selected
+                    timeSlotElement.classList.add("selected");
+                    timeSlotElement.style.backgroundColor = "#007bff"; // Change to the color you want for selected item
+                    timeSlotElement.style.color = "#ffffff"; // Change to text color to contrast
+ 
+                    const selectedTime = slot.time;
+                    // Set hidden fields for date and time
+                    document.getElementById("selectedDateField").value = `${year}-${month + 1}-${date}`; // format YYYY-MM-DD
+                    document.getElementById("selectedTimeField").value = selectedTime;
+ 
+                    // Show the appointment form
+                    document.getElementById("appointmentForm").style.display = "block";
+                });
+            }
+ 
+            timeSlots.appendChild(timeSlotElement);
+        });
+    })
+    .catch(error => console.error("Error fetching approved time slots:", error));
+}
+// Initialize the calendar with the current month and year
+const today = new Date();
+const currentYear = today.getFullYear();
+const currentMonth = today.getMonth();
+
+// Populate month and year select
+populateMonthSelect();
+populateYearSelect(currentYear - 10, currentYear + 10);
+
+// Set the current month and year in the selects
+document.getElementById("monthSelect").value = currentMonth;
+document.getElementById("yearSelect").value = currentYear;
+
+// Create the initial calendar
+createCalendar(currentYear, currentMonth);
+
+// Event listeners for month and year selection
+document.getElementById("monthSelect").addEventListener("change", function() {
+    createCalendar(parseInt(document.getElementById("yearSelect").value), parseInt(this.value));
+});
+
+document.getElementById("yearSelect").addEventListener("change", function() {
+    createCalendar(parseInt(this.value), parseInt(document.getElementById("monthSelect").value));
+});
+
+function confirmLogout(event) {
+    event.preventDefault(); // Prevent the default link action
+    const confirmLogout = window.confirm("Are you sure you want to logout?");
+    if (confirmLogout) {
+        window.location.href = "{{ url_for('logout') }}"; // Redirect to logout URL
+    }
+}
+
+
+
+function openChatbot() {
+    window.open("{{ url_for('chatbot_index') }}", "Chatbot", "width=400,height=600,location=no,menubar=no,status=no,toolbar=no,resizable=yes");
+}
+</script>
+
+</body>
+</html>

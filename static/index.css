@@ -1,0 +1,156 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #EBE6E3; /* Updated background color */
+    color: #17282E; /* Updated text color */
+    display: flex;
+    flex-direction: column; /* Stack content vertically */
+    align-items: center; /* Center horizontally */
+    justify-content: center; /* Center vertically */
+    min-height: 100vh; /* Ensure full height */
+}
+
+h1 {
+    text-align: center;
+    margin-top: 20px;
+    color: #17282E; /* Updated heading color */
+}
+
+form {
+    width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: calc(100% - 16px);
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[type="submit"] {
+    background-color: #604B42; /* Updated button background color */
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+input[type="submit"]:hover {
+    background-color: #8A7C75; /* Slightly lighter version for hover effect */
+}
+
+h2 {
+    margin-bottom: 10px;
+    color: #17282E; /* Updated color for h2 */
+}
+
+/* Button styling */
+button {
+    background-color: #604B42; /* Updated button background */
+    color: white; /* White text */
+    border: none; /* Remove default border */
+    padding: 10px 20px; /* Add some padding */
+    text-align: center; /* Center the text */
+    text-decoration: none; /* Remove underline */
+    display: inline-block; /* Required for padding and margin to work */
+    font-size: 16px; /* Increase font size */
+    margin: 0 10px; /* Space between buttons */
+    border-radius: 4px; /* Rounded corners */
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+button:hover {
+    background-color: #8A7C75; /* Lighten button color on hover */
+}
+
+
+/* Button container to add margin between the title and buttons */
+.button-container {
+    margin-top: 20px; /* Space above buttons */
+}
+
+.chatbot-button {
+    position: fixed;
+    bottom: 5px;
+    right: 20px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    padding: 5px 5px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 100px; /* Changed to a circle */
+    width: 100px; /*  Add width for better button look */
+    height: 100px; /* Added height for button to be square-like */
+    /*margin: 4px 2px;*/
+    overflow: hidden; /* Crucial for preventing button from overflown by bubble*/
+    
+}
+
+.chatbot-button:hover {
+    background-color: transparent;
+}
+
+.chatbot-button img {
+    margin-right: 1px;
+    max-width: 100%;
+    max-height: 100%; /*Important*/
+    vertical-align: middle;
+    object-fit: contain; /*Important for scaling images*/
+}
+
+.speech-bubble {
+    position: fixed;
+    /* top: 10px;  <- Changed*/
+    bottom: 80px; /* Position below button, offset */
+    right: 80px;
+    font-size: 16px;
+    color: #000000;
+    background-color: #ffef3f;
+    border-radius: 8px;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    z-index: 1;
+    white-space: nowrap;
+    /* overflow: hidden; */
+    /* max-width: 150px; */
+    /* Added more CSS, very important to prevent text overflow*/
+    /* display: inline-block; Crucial to prevent text from going out of boundaries */
+    margin-bottom: 10px; /*added margin to separate the bubble from the button*/
+}
+
+
+
+.speech-bubble span {
+    display: inline-block;
+    overflow: hidden; /*Added for the case where text could overflow the bubble*/
+    white-space: nowrap;
+}
+
+.chatbot-image {
+    width: 100px; /* Modify as needed */
+    height: 100px; /* Modify as needed */
+    object-fit: contain; /* Ensures the GIF maintains its aspect ratio */
+}
+

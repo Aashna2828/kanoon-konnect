@@ -1,0 +1,60 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f9fc;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    color: #0056b3;
+}
+
+p {
+    text-align: center;
+    font-size: 1em;
+}
+
+.lawyer-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.lawyer-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 300px; /* Fixed width for uniformity */
+    transition: transform 0.2s; /* Add a hover effect */
+}
+
+.lawyer-card:hover {
+    transform: translateY(-5px); /* Lift the card on hover */
+}
+
+strong {
+    color: #0056b3;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+    padding: 10px 15px;
+    text-decoration: none;
+    background-color: #0056b3;
+    color: white;
+    border-radius: 5px;
+    width: 150px;
+    transition: background-color 0.3s;
+}
+
+a:hover {
+    background-color: #004494;
+}

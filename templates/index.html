@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawyer Requirements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <script>
+        function limitPincodeLength(event) {            
+            const input = event.target;            
+            if (input.value.length >= 6 && event.key !== "Backspace") {                
+                event.preventDefault(); // Prevent entry of more than 6 digits            
+            }        
+        }
+    </script>
+    <style>
+        /* Basic Navbar Styling */
+        nav {
+            background-color: #353535;
+            padding: 5px;
+            width: 100%;
+            display: flex;           /* Use Flexbox for layout */
+            justify-content: space-between; /* Space out logo and links */
+            align-items: center;    /* Vertically center items */
+        }
+ 
+        /* Logo Styling */
+        nav img {
+            margin-left: 20px;
+            height: 70px;          /* Adjust this value based on your logo size */
+            width: auto;           /* Maintain aspect ratio */
+        }
+ 
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            margin: 0 10px;
+            display: inline-block;
+        }
+ 
+        nav a:hover {
+            background-color: #806a55;
+            border-radius: 5px;
+        }
+ 
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            nav {
+                justify-content: flex-start;  /* Align items to the left on smaller screens */
+            }
+ 
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <!-- Logo on the left -->
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+ 
+        <!-- Navigation links on the right -->
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            {% if 'username' in request.cookies %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login_lawyer') }}">Lawyer Login</a>
+            <a href="{{ url_for('login') }}">User Login</a>
+            {% endif %}
+        </div>
+    </nav>
+ 
+    <!-- <h1>Lawyer Requirements</h1> -->
+ 
+    <!-- <div class="button-container">
+        {% if 'username' in request.cookies %}
+            <button onclick="confirmLogout(event)" class="logout-button">Logout</button>
+        {% else %}
+            <button onclick="LoginAtResultUser(event)" class="login-button">Login as User</button>
+            <button onclick="LoginAtResultLawyer(event)" class="login-button">Login as Lawyer</button>
+        {% endif %}
+    </div> -->
+    {% if login_message %}
+            <p style="color: rgb(68, 186, 0);">{{ login_message }}</p>
+    {% endif %}
+    <form action="{{ url_for('submit') }}" method="post" >
+        <label for="requirement_text">Describe your requirement for a lawyer:</label><br>
+        <input type="text" id="requirement_text" name="requirement_text" required><br>
+        
+        <label for="pincode">Enter your pincode:</label><br>
+        <input type="number" id="pincode" name="pincode" maxlength="6" pattern="\d{6}" onkeypress="limitPincode(event)"><br>
+        <!-- <br> -->
+        {% if error_message %}
+            <p style="color: red;">{{ error_message }}</p>
+        {% endif %}
+
+        {% if success_message %}
+            <p style="color: rgb(68, 186, 0);">{{ success_message }}</p>
+        {% endif %}
+        <h2>Filters</h2>
+        
+        <label for="gender_filter">Select Gender Preference:</label><br>
+        <select id="gender_filter" name="gender_filter">
+            <option value="Any">Any</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select><br>
+        
+        <label for="fee_filter">Select Consultation Fee Range:</label><br>
+        <select id="fee_filter" name="fee_filter">
+            <option value="No selection">No selection</option>
+            <option value="Less than 2000">Less than 2000</option>
+            <option value="2000-10000">2000-10000</option>
+            <option value="10000-20000">10000-20000</option>
+            <option value="greater than 20000">greater than 20000</option>
+        </select><br>
+        
+        <input type="submit" value="Submit">
+        
+    </form>
+    <div id="chatbot-button-container">
+        <button onclick="openChatbot()" class="chatbot-button">
+            <img src="{{ url_for('static', filename='chatbot-ezgif.com-gif-maker.gif') }}" alt="Chatbot" class="chatbot-image">
+        </button>
+        <span class="speech-bubble">
+            <span id="speech-text">Need Help?</span>
+        </span>
+    </div>
+    <script>
+        function confirmLogout(event) {
+    event.preventDefault(); // Prevent the default link action
+    const confirmLogout = window.confirm("Are you sure you want to logout?");
+    if (confirmLogout) {
+        window.location.href = "{{ url_for('logout') }}"; // Redirect to logout URL
+    }
+        }
+    function LoginAtResultUser(event) {
+    event.preventDefault(); // Prevent the default link action
+    // const confirmLogout = window.confirm("Are you sure you want to logout?");
+    if (LoginAtResultUser) {
+        window.location.href = "{{ url_for('login') }}"; // Redirect to logout URL
+    }
+    }
+function LoginAtResultLawyer(event) {
+    event.preventDefault(); // Prevent the default link action
+    // const confirmLogout = window.confirm("Are you sure you want to logout?");
+    if (LoginAtResultLawyer) {
+        window.location.href = "{{ url_for('login_lawyer') }}"; // Redirect to logout URL
+    }
+}
+
+function openChatbot() {
+    window.open("{{ url_for('chatbot_index') }}", "Chatbot", "width=400,height=600,location=no,menubar=no,status=no,toolbar=no,resizable=yes");
+}
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,123 @@
+/* Basic Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f3f4f6, #e4e9f1); /* Soft gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* height: 150vh; */
+    padding: 10px;
+}
+
+.container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 28px; /* Larger font size for the main heading */
+}
+
+h2 {
+    color: #555;
+    margin-top: 20px;
+    font-size: 22px; /* Increased font size */
+}
+
+p {
+    color: #777;
+    margin: 10px 0 20px; /* Space around paragraphs */
+}
+
+ul {
+    list-style-type: none;
+    margin: 20px 0;
+    padding: 0;
+}
+
+li {
+    background-color: #f9f9f9;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s; /* Smooth scaling effect */
+}
+
+li:hover {
+    transform: scale(1.02); /* Slight zoom on hover */
+}
+
+.joined-answers {
+    background-color: #e9f7f2; /* Soft background for joined answers */
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 6px;
+    color: #3a3e3f; /* Dark gray text for emphasis */
+}
+
+form {
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: bold; /* Bold label */
+}
+
+input[type="text"] {
+    width: 30%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #004494; /* Change border color on focus */
+    outline: none; /* Remove default outline */
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #004494;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.2s; /* Transition effect */
+}
+
+button:hover {
+    background-color: #004494;
+    transform: translateY(-2px); /* Button lift effect */
+}
+
+.start-over-button {
+    display: inline-block;
+    margin-top: 20px;
+    color: #004494;
+    text-decoration: none;
+    font-weight: bold; /* Bold for emphasis */
+}
+
+.start-over-button:hover {
+    text-decoration: underline; /* Underline on hover */
+}

@@ -1,0 +1,76 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2; /* Light background color */
+    margin: 0;
+    padding: 20px; /* Add some padding to the page */
+}
+
+/* Heading styles */
+h1 {
+    text-align: center;
+    color: #604B42; /* Dark brown color for heading */
+}
+
+/* Form container styles */
+form {
+    background-color: white; /* White background for the form */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    padding: 20px; /* Padding around the form */
+    max-width: 800px; /* Maximum width of the form */
+    margin: auto; /* Center the form */
+}
+
+/* Label styles */
+label {
+    display: block; /* Make labels block elements for better spacing */
+    margin: 15px 0 5px; /* Spacing above and below labels */
+    font-weight: bold;
+    color: #000000; /* Medium brown color for labels */
+}
+
+/* Input and textarea styles */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+textarea {
+    width: 95%; /* Make inputs full width for better usability */
+    padding: 10px; /* Padding inside input fields */
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 4px; /* Slightly rounded corners */
+    margin-bottom: 15px; /* Margin below each input */
+    font-size: 16px; /* Font size for readability */
+}
+
+/* Submit button styles */
+input[type="submit"] {
+    background-color: #8A7C75; /* Medium brown background */
+    color: white; /* White text */
+    border: none; /* No border */
+    padding: 10px 15px; /* Padding inside the button */
+    border-radius: 4px; /* Rounded corners for the button */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 16px; /* Font size for readability */
+    transition: background-color 0.3s; /* Smooth transition on hover */
+}
+
+input[type="submit"]:hover {
+    background-color: #604B42; /* Darker brown on hover */
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    form {
+        padding: 15px; /* Slightly less padding on smaller screens */
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    textarea {
+        font-size: 14px; /* Adjust font size for smaller screens */
+    }
+}

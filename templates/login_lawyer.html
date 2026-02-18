@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='login.css') }}">
+    <title>Login</title>
+</head>
+<body>
+    <div class="container">  <!-- Wrapper for form -->
+        <h2 class="word">Login as Lawyer</h2>
+    
+        <form method="POST" action="{{ url_for('login_lawyer') }}">
+            {% if success_msg %}
+                <p style="color: rgb(68, 186, 0);">{{ success_msg }}</p>
+            {% endif %}
+            {% if msg %}
+            <p style="color:red;">{{ msg }}</p>
+            {% endif %}
+            <input type="text" name="username" placeholder="Enter your username" required>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <button type="submit">Login</button>
+        </form>
+    <p class="bottom">Don't have an account? <a href="{{ url_for('register_lawyer')}}">Register here</a></p>
+</div>
+</body>
+</html>
